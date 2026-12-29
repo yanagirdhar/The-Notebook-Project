@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timers & Focus</title><link rel="stylesheet" href="../styles.css"></head>
+<body class="page"><main><div class="art clock"><img src="../components/clock_face.png" alt=""><img id="hour" src="../components/clock_hand_hour.png" alt=""><img id="minute" src="../components/clock_hand_minute.png" alt=""></div><h1>Timers & Focus</h1><p>Manage your focus sessions, timers and digital distractions.</p><a class="btn" href="../index.html">Back to Room</a></main><script>function tick(){const d=new Date(),m=d.getMinutes()+d.getSeconds()/60;
+document.getElementById('hour').style.rotate=(d.getHours()%12*30+m/2)+'deg';document.getElementById('minute').style.rotate=m*6+'deg'}
+tick();setInterval(tick,1000)</script></body></html>
