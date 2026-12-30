@@ -1,0 +1,38 @@
+
+#add{font-size:36px;line-height:1;padding-bottom:4px}
+body{display:flex;flex-direction:column}#list{flex:1;min-height:0;height:auto}
+/* night shelf: moonlit library, warm wood, fairy lights */
+[data-theme=night] body{background:#122b42 url(../bg/shelf_library_night.webp) center/cover}
+[data-theme=night] body #editor{background:#122b42 url(../bg/shelf_library_night.webp) center/cover}
+[data-theme=night] header h1{text-shadow:0 2px 8px #000}
+[data-theme=night] .shelf::after{filter:none;border:0;border-image:none;left:8px;right:8px;height:56px;border-radius:6px;background:linear-gradient(#c9814a 0 2px,#98552f 2px 14px,#3a1d12 14px 17px,#6b3822 17px,#47230f);box-shadow:0 14px 34px #ffae4a40,0 6px 10px #0008}
+[data-theme=night] .shelf::before{content:"";position:absolute;left:20px;right:20px;bottom:6px;height:34px;z-index:1;pointer-events:none;background:radial-gradient(circle at 30px 20px,#fff7cf 0 3px,#ffbe4d 4px,#ffa83055 8px,#0000 16px) 0 0/96px 100% repeat-x,radial-gradient(ellipse 50px 16px at 50% 0,#0000 90%,#1b0d07 93% 100%,#0000 103%) 30px 4px/96px 100% repeat-x}
+[data-theme=night] .shelf .w{filter:drop-shadow(0 0 1px #fff3d0) drop-shadow(0 0 7px #ffc870aa) drop-shadow(0 7px 6px #000c)}
+/* day pages: soft cream paper */
+#book,#book .turn,#book .face .turn{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.75%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.45%200%200%200%200%20.32%200%200%200%200%20.18%200%200%200%20.22%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20filter%3D%22url%28%23n%29%22/%3E%3C/svg%3E"),linear-gradient(90deg,#e9dcc2,#f6ecd8 9%,#f8efdc 91%,#e9dcc2)}
+#book{border-color:#7d2e45;box-shadow:0 0 0 3px #e3d3b3,0 22px 44px #0006}
+#book::after{inset:0 500px;z-index:2;background:linear-gradient(90deg,#0000,#6b482212 30%,#6b48223a 46%,#3b230f75 50%,#fff9 53%,#6b48221f 68%,#0000)}
+/* night pages: black gloss magazine with a lit crease */
+[data-theme=night] #book,[data-theme=night] #book .turn,[data-theme=night] #book .face .turn{background:linear-gradient(115deg,#0000 22%,#ffffff12 38%,#ffffff05 46%,#0000 60%),linear-gradient(90deg,#1c1c1e,#070708 7%,#050506 93%,#1c1c1e);color:#f4f4f2}
+[data-theme=night] #book{border-color:#101012;box-shadow:0 0 0 2px #77777a,0 0 0 5px #2a2a2c,0 0 0 6px #66666a,0 24px 60px #000c}
+[data-theme=night] #book::after{background:linear-gradient(90deg,#0000,#ffffff07 24%,#ffffff24 43%,#ffffff0a 47%,#000 50%,#ffffff55 52%,#ffffff22 57%,#ffffff06 74%,#0000)}
+/* tablet and phone */
+@media (max-width:1100px){.shelf{height:clamp(176px,23vh,240px);min-height:0}header{padding:12px 30px 6px 14px;gap:8px}#q{order:9;width:100%}#side{top:46%}}
+@media (max-width:600px){header .o{width:46px;height:46px}header .b{padding:6px 12px}header h1{order:8;flex:1 0 100%;font-size:26px}header .nav{font-size:26px;padding:0 4px}.shelf{padding:0}}
+@media (max-width:600px){.shelf{height:232px}.shelf .spine{font-size:15px}.shelf .spine.folder span{top:4%;height:72%}}
+[data-theme=night] .text a{color:#8ec5ff}
+
+/* portrait editor: full-size pages that scroll sideways */
+#stage{min-width:0;min-height:0}#stage.pan{overflow:auto hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+#stage.pan #book::before{content:"";position:absolute;left:600px;top:0;width:1px;height:1px;scroll-snap-align:start}
+@media (max-width:900px){#toprow{flex-wrap:wrap;padding:12px 30px 6px 14px;min-height:0}#toprow #bar{flex:1 0 100%;margin:0;justify-content:safe center;flex-wrap:nowrap;overflow-x:auto}#bar>*{flex:none}#bar details div{position:fixed;top:128px;left:12px}}
+/* short windows keep titles readable; the shelf list scrolls */
+.shelf{min-height:224px}
+@media (max-width:900px){body:has(#editor:not([hidden])) #side{top:auto;bottom:14px}}
+/* day shelf and editor: the same library, blush dawn */
+[data-theme=day] body,[data-theme=day] body #editor{background:#e6bccb url(../bg/shelf_library_day.webp) center/cover}
+[data-theme=day] header h1{text-shadow:0 1px 6px #fff}
+/* day shelf page only: sunlit blush cloud sky (the editor keeps blush dawn) */
+[data-theme=day] body{background-image:url(../bg/shelf_library_sunny.webp)}
+[data-theme=day] header h1{text-shadow:0 0 6px #fff,0 0 14px #fff}
+[data-theme=day] header h1{text-shadow:0 0 4px #fff,0 0 10px #fff,0 0 18px #fff}

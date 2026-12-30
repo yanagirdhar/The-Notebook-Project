@@ -28,10 +28,18 @@ const section=(list,trinkets)=>{const rows=[[]];const put=(r,b)=>{while(rows.len
 list.filter(o=>o.x!=null).forEach(o=>{const b=box(o);b.x=o.x*span;put(o.r||0,b)});
 trinkets.forEach(([d,r])=>{const b=box(d);b.x=d.x*span;put(r,b)});
 list.filter(o=>o.x==null).forEach(o=>{const b=box(o);let r=0,x;while((x=free(rows[r]||[],b))===null)r++;b.x=x;put(r,b)});return rows};
-const top=section(mine.filter(i=>i.type==='folder'),deco.filter(d=>!d.r).map(d=>[d,0])),split=top.length;
-const rows=top.concat(section(mine.filter(i=>i.type==='file'),deco.filter(d=>d.r>=split).map(d=>[d,d.r-split])));while(rows.length<3)rows.push([]);
+/* narrow screens: ignore desktop positions and re-flow so nothing overlaps */
+const compact=innerWidth<=1100,key=o=>o.m??((o.r??90)*10+(o.x??1));
+const flow=()=>{const max=span,shrink=W<600?.82:1,size=o=>{const b=box(o);if(o.kind)b.w*=shrink,b.h*=shrink;return b};
+const rows=[],wide=r=>r.reduce((a,b)=>a+b.w+8,-8);
+for(const type of['folder','file']){let row=null;for(const o of mine.filter(i=>i.type===type).sort((a,c)=>key(a)-key(c))){const b=size(o);if(!row||wide(row)+b.w+8>max-(W<600?70:150))rows.push(row=[]);row.push(b)}}
+while(rows.length<3)rows.push([]);
+deco.forEach((d,n)=>{const b=size(d);let r=rows.map((row,i)=>[wide(row),i]).filter(([w])=>w+b.w+8<=max).sort((a,c)=>a[0]-c[0])[0]?.[1];if(r===undefined)r=rows.push([])-1;n%2?rows[r].push(b):rows[r].unshift(b)});
+rows.forEach(row=>{const gap=Math.min(28,8+(max-wide(row))/(row.length+1));let x=(max-row.reduce((a,b)=>a+b.w+gap,-gap))/2;row.forEach(b=>{b.x=x;x+=b.w+gap})});return rows};
+const top=compact?[]:section(mine.filter(i=>i.type==='folder'),deco.filter(d=>!d.r).map(d=>[d,0])),split=top.length;
+const rows=compact?flow():top.concat(section(mine.filter(i=>i.type==='file'),deco.filter(d=>d.r>=split).map(d=>[d,d.r-split])));while(rows.length<3)rows.push([]);
 rows.forEach((row,r)=>{const s=el('div','shelf');row.sort((a,c)=>a.x-c.x);
-let end=0;row.forEach(b=>{b.x=Math.max(b.x,end);end=b.x+b.w+10});let start=span;[...row].reverse().forEach(b=>{b.x=Math.max(0,Math.min(b.x,start-b.w));start=b.x-10});
+if(!compact){let end=0;row.forEach(b=>{b.x=Math.max(b.x,end);end=b.x+b.w+10});let start=span;[...row].reverse().forEach(b=>{b.x=Math.max(0,Math.min(b.x,start-b.w));start=b.x-10});}
 row.forEach(b=>{const o=b.o;let w;
 if(o.kind){w=el('div','w decor');w.dataset.id=o.id;w.dataset.kind=o.kind;w.innerHTML=TRINKETS[o.kind][3];const a=el('span','act'),x=el('button','','🗑');x.setAttribute('aria-label','Remove '+TRINKETS[o.kind][0]);x.onclick=()=>{decor=decor.filter(d=>d!==o);keep();draw()};a.append(x);w.append(a);w.tabIndex=0;w.draggable=true;w.ondragstart=e=>e.dataTransfer.setData('text',o.id)}
 else{w=thing(o,'spine');w.ondragover=w.ondragleave=w.ondrop=null}
@@ -42,12 +50,17 @@ const clear=()=>s.querySelectorAll('.over').forEach(n=>n.classList.remove('over'
 s.ondragover=e=>{e.preventDefault();clear();into(e)?.classList.add('over')};s.ondragleave=clear;
 s.ondrop=e=>{e.preventDefault();const id=e.dataTransfer.getData('text'),t=into(e),d=decor.find(n=>n.id===id);
 const ids=picked.has(id)?[...picked]:[id];if(t&&!d)return move(ids,t.dataset.id);
+if(compact){const o=items.find(i=>i.id===id);if(!o||o.parent!==cur())return;
+const all=items.filter(i=>i.parent===cur()&&i.type===o.type&&i!==o).sort((a,c)=>key(a)-key(c));
+const next=[...s.querySelectorAll('.w.'+o.type)].find(n=>n.dataset.id!==id&&e.clientX<n.getBoundingClientRect().left+n.offsetWidth/2);
+let k=next?all.findIndex(i=>i.id===next.dataset.id):-1;if(k<0){const prev=[...s.querySelectorAll('.w.'+o.type)].filter(n=>n.dataset.id!==id).pop();k=prev?all.findIndex(i=>i.id===prev.dataset.id)+1:all.length}
+all.splice(k,0,o);all.forEach((i,n)=>i.m=n);keep();return draw()}
 let x=Math.max(0,e.clientX-s.getBoundingClientRect().left-left-grab)/span;
 if(d){d.r=r;d.x=x}else ids.forEach(n=>{const o=items.find(i=>i.id===n);if(!o||o.parent!==cur())return;o.r=o.type==='folder'?Math.min(r,split-1):Math.max(0,r-split);o.x=x;x+=(box(o).w+10)/span});
 keep();draw()};
 L.append(s)});L.scrollTop=scroll};
 /* moving into another folder forgets the old shelf spot */
-const moveBase=move;move=(ids,to)=>{items.forEach(i=>{if(ids.includes(i.id))delete i.x});moveBase(ids,to)};
+const moveBase=move;move=(ids,to)=>{items.forEach(i=>{if(ids.includes(i.id)){delete i.x;delete i.m}});moveBase(ids,to)};
 $('q').oninput=()=>draw();
 const trink=el('button','o','🧸');trink.onclick=()=>{if(grid){grid=false;draw()}const s=el('div','shield dim'),c=el('div','card pop'),p=el('div');c.innerHTML='<h2>Pick a trinket</h2>';p.id='picks';const end=()=>{s.remove();c.remove()};
 Object.entries(TRINKETS).forEach(([kind,t])=>{const b=el('button','decor');b.innerHTML=t[3];b.title=t[0];b.setAttribute('aria-label',t[0]);b.onclick=()=>{decor.push({id:'d'+Date.now().toString(36),kind,parent:cur(),r:0,x:1});keep();end();draw()};p.append(b)});
@@ -85,5 +98,35 @@ sky2.onclick=()=>{sky.click();sync();Tooltip.hide()};sync();sky.addEventListener
 const fold=()=>{$('tools').hidden=true;$('tab').textContent='<'};
 const openBase=openDoc;openDoc=it=>{fold();sync();openBase(it)};
 $('tools').addEventListener('click',e=>{if(e.target.closest('button')?.getAttribute('aria-label')==='Shelf Tour'&&!$('editor').hidden)$('close').click()},true);
+/* tidy dummy layout: 3 folders, 5 files, trinkets around. Your own and edited items are kept. */
+if(!get('diary.layout2')){
+const untouched=i=>/^f\d+$/.test(i.id)&&!['f0','f1','f2','f3','f4'].includes(i.id)&&i.html===`<h2>${i.name}</h2><p>A few thoughts for today…</p>`;
+items=items.filter(i=>!untouched(i)&&!(['s3','s4'].includes(i.id)&&!items.some(c=>c.parent===i.id)));
+const at3=(id,r,x)=>{const i=items.find(n=>n.id===id&&!n.parent);if(i){i.r=r;i.x=x}};
+[['s0',0,.23],['s1',0,.285],['s2',0,.34],['f0',0,.36],['f1',0,.415],['f2',0,.47],['f3',1,.20],['f4',1,.255]].forEach(a=>at3(...a));
+decor=decor.filter(d=>d.parent||!/^[de]\d$/.test(d.id));
+[['lamp','vase','globe','frame','plant','cactus'],['teddy','mug','clock','candle','pens'],['cactus','vase','lamp','teddy','mug','candle']].forEach((row,r)=>row.forEach((kind,i)=>decor.push({id:'g'+r+i,kind,r,parent:null,x:[[.02,.11,.52,.67,.82,.95],[.03,.16,.63,.76,.90],[.04,.43,.58,.71,.84,.96]][r][i]})));
+keep();try{localStorage.setItem('diary.layout2','1')}catch(e){}draw()}
+/* more sample folders and files showing the editor, and fewer repeated trinkets */
+if(!get('diary.demo3')){
+const pic='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220"><rect width="420" height="220" rx="14" fill="#1d4463"/><circle cx="320" cy="60" r="32" fill="#f7efd8"/><path d="M0 170q100-70 210-10t210-30v90H0z" fill="#78a46f"/></svg>');
+const add=(id,type,name,r,x,html='')=>{if(!items.some(i=>i.id===id))items.push({id,type,name,parent:null,r,x,html})};
+add('s7','folder','Projects',0,.39);add('s8','folder','Wishlist',0,.445);
+add('r1','file','Text styles',0,.525,'<h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><div><b>Bold</b>, <i>italic</i>, <u>underline</u>, <s>strikethrough</s> and <code>inline code</code>.</div><div><font face="Caveat" size="5">Caveat, large.</font> <font face="Playfair Display">Playfair Display.</font> <font face="Courier New" size="2">Courier New, small.</font></div><div><font color="#d9534f">Text colour</font> and <span style="background-color: rgb(246, 227, 161);">highlight</span>.</div><div><a href="https://example.com">A link</a></div>');
+add('r2','file','Lists and quotes',0,.58,'<h2>Bulleted list</h2><ul><li>Fresh flowers</li><li>New bookmarks</li></ul><h2>Numbered list</h2><ol><li>Wake up</li><li>Make chai</li></ol><blockquote>A quote sits apart from the rest.</blockquote><hr><div style="text-align:left">Left</div><div style="text-align:center">Centred</div><div style="text-align:right">Right</div><div style="text-align:justify">Justified text stretches each full line so both edges of the column stay even and tidy.</div><div>A footnote mark<sup>*</sup></div>');
+add('r3','file','Tables and code',1,.31,'<h2>Table</h2><table><tr><td><b>Day</b></td><td><b>Read</b></td><td><b>Mood</b></td></tr><tr><td>Mon</td><td>20 pages</td><td>Calm</td></tr><tr><td>Tue</td><td>35 pages</td><td>Happy</td></tr></table><h2>Code block</h2><pre>const shelf = ["books", "plants"];\nshelf.push("teddy");</pre>');
+add('r4','file','Poems and pictures',1,.365,`<h2>Poetry</h2><div class="poem">The lamp is low, the pages wait,<br>the moon keeps watch, the hour is late.</div><h2>Collapsed content</h2><details><summary>Tap to reveal</summary><div>A hidden note to your future self.</div></details><h2>Image</h2><img alt="Moonlit hills" src="${pic}"><div><br></div>`);
+add('r5','file','Recipe card',1,.42,'<h3>Recipe: masala chai</h3><b>Ingredients</b><ul><li>1 cup water</li><li>1 cup milk</li><li>Tea, ginger, cardamom</li></ul><b>Method</b><ol><li>Boil water with the spices.</li><li>Add tea and milk, then simmer.</li><li>Strain and pour.</li></ol>');
+decor=decor.filter(d=>!['g20','g21','g22','g23','g24'].includes(d.id));
+keep();try{localStorage.setItem('diary.demo3','1')}catch(e){}draw()}
+/* one lamp is enough on the top shelf */
+if(!get('diary.lamp1')){const lamps=decor.filter(d=>!d.parent&&!d.r&&d.kind==='lamp').sort((a,b)=>a.x-b.x).slice(1);decor=decor.filter(d=>!lamps.includes(d));keep();try{localStorage.setItem('diary.lamp1','1')}catch(e){}draw()}
+/* portrait screens: size the book so one page fills the width, and pan to the other */
+const stage=$('stage');
+fit=function(){const r=stage.getBoundingClientRect();if(!r.width)return;const pan=r.width<=900&&r.width/r.height<1.3;stage.classList.toggle('pan',pan);
+if(!pan){Object.assign(book.style,{left:'',top:'',transformOrigin:'',transform:`translate(-50%,-50%) scale(${Math.min(r.width/1250,r.height/800)||1})`});return}
+const k=Math.min((r.height-12)/792,(r.width-12)/616);Object.assign(book.style,{left:'6px',top:Math.max(6,(r.height-792*k)/2)+'px',transformOrigin:'0 0',transform:`scale(${k})`})};
+$('prev').addEventListener('click',()=>stage.scrollLeft=stage.scrollWidth);$('next').addEventListener('click',()=>stage.scrollLeft=0);
+const openPan=openDoc;openDoc=it=>{openPan(it);stage.scrollLeft=0};
 /* first visit: show around */
 if(!get('diary.tourSeen'))tour();

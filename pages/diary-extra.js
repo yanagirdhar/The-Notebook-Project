@@ -1,9 +1,9 @@
 /* sample content, added once and never over your own */
 if(!get('diary.seeded')){const add=(id,type,name,parent=null,html='')=>items.push({id,type,name,parent,html});
-['Travel','Recipes','School','Dreams','Memories'].forEach((n,i)=>add('s'+i,'folder',n));
+['Travel','Recipes','School'].forEach((n,i)=>add('s'+i,'folder',n));
 add('s5','folder','Semester 1','s2');add('s6','folder','Goa trip','s0');
 const long='<h1>A slow Sunday</h1><p><i>Turn the page with the arrows.</i></p>'+'<p>I woke up late, made chai and watched the rain from the window. Nothing was urgent, and that felt like a small gift I want to remember.</p>'.repeat(14)+'<h2>Little wins</h2><ul><li>Watered the plants</li><li>Called home</li></ul><table><tr><td><b>Habit</b></td><td><b>Done</b></td></tr><tr><td>Water</td><td>Yes</td></tr><tr><td>Walk</td><td>Yes</td></tr></table><blockquote>Small days count too.</blockquote>';
-'My Sunday,Gratitude,Monday,Ideas,Letters,Goals,Mood log,Books read,Playlist,Self care,Morning,Night notes,Wishlist,Birthday,Garden,Movies,Quotes,Habits,Rainy day,New year,Family,Friends,Sketches,Poems,Lessons,Thank you,Weekend,Focus,Little wins,Someday'.split(',').forEach((n,i)=>add('f'+i,'file',n,null,i?`<h2>${n}</h2><p>A few thoughts for today…</p>`:long));
+'My Sunday,Gratitude,Monday,Ideas,Letters'.split(',').forEach((n,i)=>add('f'+i,'file',n,null,i?`<h2>${n}</h2><p>A few thoughts for today…</p>`:long));
 add('t1','file','Packing list','s0','<h2>Packing list</h2><ul><li>Sunscreen</li><li>Camera</li></ul>');add('t2','file','Day one','s6','<p>We reached the beach by noon.</p>');add('t3','file','Banana bread','s1','<h2>Banana bread</h2><ol><li>Mash</li><li>Mix</li><li>Bake 45 minutes</li></ol>');add('t4','file','Physics','s5','<p>Revise chapter 3.</p>');
 save();try{localStorage.setItem('diary.seeded','1')}catch(e){}}
 /* select, drag, rename, delete */
