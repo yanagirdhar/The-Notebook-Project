@@ -1,0 +1,40 @@
+.shelf{display:block;padding:0}
+.shelf .w{position:absolute;bottom:46px}.shelf .w.file::after{display:none}
+.shelf .w::before{content:"";position:absolute;left:5px;top:-10px;width:100%;height:10px;box-sizing:border-box;transform:skewX(-45deg);border:2px solid #3b2418;border-bottom:0;background:repeating-linear-gradient(#fffaf0 0 2px,#d8c7a8 2px 3px)}
+.shelf .spine{width:100%;height:100%;padding:0;justify-content:center;border:3px solid #3b2418;border-radius:7px 7px 3px 3px;font:700 17px/1 Caveat,"Comic Neue",cursive;color:#3b2418;box-shadow:inset 9px 0 8px -3px #fff9,inset -9px 0 10px -4px #0005,7px -4px 0 -1px #0003}
+.shelf .spine span{writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%}
+.shelf .spine::after{display:none}
+.shelf .spine.file{border-radius:10px 10px 5px 5px}.shelf .spine.file span{max-height:calc(100% - 66px)}
+.shelf .spine.file::before,.shelf .spine.file::after{display:block;content:"";position:absolute;left:0;right:0;height:9px;border-block:3px solid #3b2418;background:#fbc94f;top:13px;bottom:auto}.shelf .spine.file::after{top:auto;bottom:13px}
+.shelf .spine.folder::before{display:none}
+.shelf .spine.folder span{box-sizing:border-box;position:absolute;top:9%;height:58%;width:64%;background:#fff;border:2px solid #3b2418;border-radius:3px;text-align:center;line-height:1.6;padding:4px 0}
+.shelf .spine.folder::after{display:block;content:"";position:absolute;bottom:8%;left:50%;width:18px;height:18px;margin-left:-12px;border-radius:50%;background:#4a3428;border:3px solid #fff;box-shadow:0 0 0 2px #3b2418}
+.decor img,.decor svg{display:block;height:100%;width:100%;object-fit:contain;object-position:bottom;pointer-events:none;filter:drop-shadow(3px 3px 2px #0003)}
+#picks{display:flex;flex-wrap:wrap;gap:8px}#picks button{width:76px;height:76px;background:none;border:2px solid #f2c9cc;border-radius:12px;padding:6px}
+.curl{position:absolute;top:0;width:600px;height:760px;z-index:3;transform-style:preserve-3d;pointer-events:none}
+.strip{position:absolute;top:0;width:75px;height:760px;transform-style:preserve-3d}
+.face{position:absolute;top:0;left:0;width:76px;height:760px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}.face .turn{background:#fffdf7}.face::after{content:"";position:absolute;inset:0;z-index:4;background:#5a3a20;opacity:var(--s,0)}
+.shelf .w.decor::before{display:none}
+.shelf .w.decor{bottom:52px}[data-theme=night] .shelf .w{filter:brightness(.82)}[data-theme=night] .shelf .w[data-kind=lamp],[data-theme=night] .shelf .w[data-kind=candle]{filter:drop-shadow(0 0 16px #ffd36b) drop-shadow(0 0 30px #ffb84d)}
+#menu{position:fixed;z-index:40;background:#fffbea;border:3px solid #f2c9cc;border-radius:16px;padding:6px;display:grid;box-shadow:0 6px 16px #0002}#menu button{background:none;border:0;border-radius:10px;padding:9px 22px 9px 12px;text-align:left}#menu button:hover,#menu button:focus{background:#ffd0d6}
+#picks{max-height:50vh;overflow:auto}
+.shelf .spine.file::before{width:auto;left:0;right:0;bottom:auto;top:13px;height:9px}
+.shelf .spine.folder span{top:6%;height:65%}
+/* flat tops, shadow on the right, sitting on the shelf's top edge */
+.shelf .w::before{display:none}.shelf .w,.shelf .w.decor{bottom:54px}
+.shelf .spine{box-shadow:inset 9px 0 8px -3px #fff9,inset -9px 0 10px -4px #0005,6px 0 0 -1px #0003}
+/* editor: one top row, level with the shelf header */
+#toprow{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:80px;padding:16px 46px 8px 24px;position:relative;z-index:6}
+#toprow #close{position:static;flex:none}#toprow #bar{margin:0 auto;flex:0 1 auto;min-width:0}
+#side{z-index:35}#tab{width:23px;height:70px;font-size:16px;padding:0;border-radius:10px 0 0 10px}
+/* turning page stays exactly page-sized: no perspective zoom, no extra height */
+#book{perspective:none}#book .turn,.curl,.strip,.face{height:100%}
+/* night notebook: only the default colours flip; images and chosen colours stay */
+[data-theme=night] #book,[data-theme=night] #book .turn,[data-theme=night] #book .face .turn{background:#151214;color:#fff}
+[data-theme=night] .face::after{background:#000}[data-theme=night] .text td{border-color:#d9a5b3}
+[data-theme=night] .text pre,[data-theme=night] .text code{background:#2e292c}
+[data-theme=night] .text [style*="background-color"]:not(font[color]){color:#222}
+[data-theme=night] .text [style*="color: rgb(74, 45, 36)"]{color:#fff!important}
+[data-theme=night] #book .face .turn{background:#262125}[data-theme=night] .face::after{opacity:calc(var(--s,0)*.6)}
+.w.file::after{display:none!important}[data-theme=night] #grid .item span{color:#fff}
