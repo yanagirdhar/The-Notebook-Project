@@ -17,13 +17,12 @@
 background-position:calc(var(--x) + 600 * var(--u)) 0;
 background-size:calc(610 * var(--u)) calc(240 * var(--u)),calc(610 * var(--u)) calc(240 * var(--u)),calc(610 * var(--u)) calc(185 * var(--u))}
 #room>img.glow{inset:0;width:100%;height:100%;z-index:54;clip-path:inset(22.3% 0 0)}
-#room>img,#room>svg.plant{position:absolute;pointer-events:none;user-select:none;transition:filter .2s}
+#room>img,#room>.plant{position:absolute;pointer-events:none;user-select:none;transition:filter .2s}
 #room .lit{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px var(--rose))}
 .hit{position:absolute;z-index:60;border:0;padding:0;background:none;cursor:pointer;border-radius:12%}
 .hit:focus-visible{outline:3px dashed var(--ink)}
 .tourbtn{position:absolute;z-index:50;pointer-events:none}
 .tourbtn img{width:100%;display:block}.tourbtn b{position:absolute;inset:0;display:grid;place-items:center;font:italic bold 2.8cqw Georgia,serif}
-.sway{animation:sway var(--t) ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
 .fly{position:absolute;left:0;top:0;width:2.2%;z-index:55;pointer-events:none}.fly path{animation:flap .28s ease-in-out infinite alternate;transform-origin:20px 16px}
 .fly.rest path{animation-duration:1.4s}@keyframes flap{to{transform:scaleX(.35)}}
 #tip,.card{position:fixed;background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 #6b3b2a33}
@@ -38,4 +37,4 @@ background-size:calc(610 * var(--u)) calc(240 * var(--u)),calc(610 * var(--u)) c
 #toast{position:fixed;bottom:16px;left:50%;translate:-50% 0;z-index:110;background:var(--paper);border-radius:99px}#toast:not(:empty){border:2px solid var(--ink);padding:8px 16px}
 .page{min-height:100vh;display:grid;place-items:center;padding:16px;background:repeating-linear-gradient(90deg,#ffb6c855 0 64px,#0000 0 128px),repeating-linear-gradient(#ffb6c855 0 64px,#0000 0 128px),var(--paper)}
 .page main{background:var(--paper);border:3px solid var(--ink);border-radius:28px;padding:32px;text-align:center;max-width:440px}.art{display:flex;justify-content:center;align-items:end;gap:8px}.art img{max-width:45%;max-height:160px}.art.clock{display:grid;justify-content:center}.art.clock img{grid-area:1/1;width:160px;max-width:100%}.page .btn{margin:6px}
-@media (prefers-reduced-motion:reduce){.sway,.fly path,#tip{animation:none}.spot{transition:none}}
+@media (prefers-reduced-motion:reduce){.fly path,#tip{animation:none}.spot{transition:none}}

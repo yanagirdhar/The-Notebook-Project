@@ -1,7 +1,7 @@
 (()=>{const room=document.getElementById('room'),art={},hits={},DECOR=['wall','floor','bunting','shadow_bunting','string_lights']; // drawn full-screen by #bg
 const box=(e,x,y,w,h)=>Object.assign(e.style,{left:x/19.2+'%',top:y/10.8+'%',width:w/19.2+'%',height:h/10.8+'%'});
 function draw(theme){Object.values(art).forEach(e=>e.remove());
-LAYOUTS[theme].filter(l=>!DECOR.includes(l.id)).forEach(l=>{let e;if(Ambience.plants[l.id]){const d=document.createElement('div');d.innerHTML=Ambience.plant(l.id,l.file);e=d.firstChild;e.classList.add('plant')}else{e=new Image();e.src=l.file;e.alt=''}
+LAYOUTS[theme].filter(l=>!DECOR.includes(l.id)).forEach(l=>{let e;if(Ambience.plants[l.id]){e=Ambience.plant(l.id,l.file);e.classList.add('plant')}else{e=new Image();e.src=l.file;e.alt=''}
 box(e,l.x,l.y,l.width,l.height);e.style.zIndex=l.z;art[l.id]=e;room.append(e)})}
 const tb=document.createElement('div');tb.className='tourbtn';tb.innerHTML='<img alt=""><b>i</b>';box(tb,1784,504,96,96);room.append(tb);
 const glow=new Image();glow.src='bg/glow.png';glow.alt='';glow.className='glow';
