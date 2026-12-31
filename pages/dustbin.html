@@ -1,3 +1,39 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brain Dump</title><link rel="stylesheet" href="../styles.css"></head>
-<body class="page"><main><div class="art"><img src="../components/bin.png" alt=""></div><h1>Brain Dump</h1><p>Quickly dump thoughts, ideas and tasks before organising them later.</p><a class="btn" href="../index.html">Back to Room</a></main></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brain Dump</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('room.theme')==='night'?'night':'day'}catch(e){document.documentElement.dataset.theme='day'}</script>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="dump.css"></head><body>
+<div id="rug"></div>
+<header><a class="b" id="home" href="../index.html">Back to Room</a><button class="b" id="back" hidden>Back to table</button><button class="o" id="sky"></button></header>
+
+<main id="desk">
+ <div id="table">
+  <div class="legs"><i></i><i></i><i></i><i></i></div><div class="slab"></div><div class="pool"></div>
+  <div id="things">
+   <div id="board"><div class="clip"></div>
+    <div id="paper"><div id="grab" title="Drag me into the bin">⠿ drag me to the bin</div><textarea id="text" aria-label="Your brain dump" placeholder="Dump it all here…"></textarea><button class="b" id="crumple">Crumple and bin it</button></div>
+   </div>
+   <div id="slot"></div>
+   <svg id="lamp" viewBox="0 0 200 300" aria-hidden="true"><defs>
+<linearGradient id="br" x1="0" x2="1"><stop stop-color="#5c4416"/><stop offset=".35" stop-color="#d9b866"/><stop offset=".5" stop-color="#fff0b8"/><stop offset=".72" stop-color="#a9832f"/><stop offset="1" stop-color="#4d3810"/></linearGradient>
+<radialGradient id="in"><stop stop-color="#fffdf0"/><stop offset=".6" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9a640"/></radialGradient></defs>
+<ellipse cx="140" cy="284" rx="58" ry="14" fill="#0006"/>
+<path d="M88 262v18c0 9 23 16 52 16s52-7 52-16v-18z" fill="url(#br)"/><ellipse cx="140" cy="262" rx="52" ry="15" fill="url(#br)" stroke="#f3dc97"/>
+<path d="M128 262q12-6 12-20q0 14 12 20z" fill="url(#br)"/>
+<path id="stem" d="M140 250C140 205 164 175 164 120C166 36 108 14 88 60" fill="none" stroke="#8a6a24" stroke-width="7" stroke-linecap="round"/>
+<path d="M140 250C140 205 164 175 164 120C166 36 108 14 88 60" fill="none" stroke="#f1d88c" stroke-width="2"/>
+<g transform="rotate(35 88 58)"><path d="M72 68q0-20 18-19t15 23z" fill="url(#br)"/>
+<path d="M14 131C18 90 45 63 87 64s47 42 43 80Q72 154 14 131z" fill="url(#br)"/>
+<ellipse class="bulb" fill="url(#in)" cx="72" cy="137" rx="58" ry="11" transform="rotate(7 72 137)" stroke="#b8933d" stroke-width="2"/></g></svg>
+  </div>
+ </div>
+ <button id="bin" aria-label="Open your dumps">
+  <svg viewBox="0 0 120 160"><g stroke="#3b2418" stroke-width="4" stroke-linejoin="round"><path d="M8 30L22 142q38 24 76 0L112 30" fill="#b9bfd0"/><ellipse cx="60" cy="30" rx="52" ry="21" fill="#dfe3ee"/><ellipse cx="60" cy="31" rx="41" ry="14" fill="#4b4a5c"/><path d="M27 57l8 87M47 62l3 92M73 62l-3 92M93 57l-8 87M14 78q46 24 92 0M19 114q41 24 82 0" fill="none" stroke-width="3"/></g></svg>
+  <span id="count"></span></button>
+</main>
+
+<main id="dumps" hidden></main>
+<div id="reader" hidden role="dialog" aria-modal="true" aria-label="Dump"><div class="torn"><button id="x" aria-label="Close">×</button><div id="full"></div></div></div>
+<aside id="side"><button id="tab" aria-label="Tools">&lt;</button><div id="tools" hidden></div></aside>
+<svg id="pencil" viewBox="0 0 40 300" aria-hidden="true"><g stroke="#3b2418" stroke-width="3" stroke-linejoin="round"><path d="M8 30q12-40 24 0v200H8z" fill="#d05d80"/><path d="M8 230h24L20 290z" fill="#fff3d6"/><path d="M15 265l5 25 5-25z" fill="#3b2418"/><path d="M8 54h24v16H8z" fill="#f4c542"/></g></svg>
+<div id="toast" role="status"></div>
+<script src="dump.js"></script></body></html>
