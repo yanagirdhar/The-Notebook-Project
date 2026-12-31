@@ -1,4 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Shelf</title>
+<script>(()=>{const d=document.documentElement;try{d.dataset.theme=localStorage.getItem('room.theme')==='night'?'night':'day'}catch(e){d.dataset.theme='day'}d.classList.add('boot');setTimeout(()=>d.classList.remove('boot'),4000)})()</script>
+<style>html.boot{background:#f6d5da}html.boot[data-theme=night]{background:#8a5448}html.boot body{visibility:hidden}</style>
 <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Gochi+Hand&family=Caveat&family=Playfair+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
 <style>
 html,body{margin:0;height:100%;overflow:hidden}body{background:url(../components/wall.png) center/cover;color:#6b3b2a;font-family:"Comic Neue","Comic Sans MS",cursive}

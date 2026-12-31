@@ -54,3 +54,5 @@ body>header h1::before{left:12px}body>header h1::after{right:12px}
 /* writing screen: just the skies from the earlier library art */
 html[data-theme] body #editor{background:#e6bccb url(../bg/sky_day.webp) center/cover}
 html[data-theme=night] body #editor{background:#0f2b4d url(../bg/sky_night.webp) center/cover}
+/* page turn: one solid sheet, so there are no seams */
+#book .leaf{height:100%}

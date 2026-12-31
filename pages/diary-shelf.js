@@ -64,16 +64,6 @@ $('q').oninput=()=>draw();
 const trink=el('button','o','🧸');trink.onclick=()=>{if(grid){grid=false;draw()}const s=el('div','shield dim'),c=el('div','card pop'),p=el('div');c.innerHTML='<h2>Pick a trinket</h2>';p.id='picks';const end=()=>{s.remove();c.remove()};
 Object.entries(TRINKETS).forEach(([kind,t])=>{const b=el('button','decor');b.innerHTML=t[3];b.title=t[0];b.setAttribute('aria-label',t[0]);b.onclick=()=>{decor.push({id:'d'+Date.now().toString(36),kind,parent:cur(),r:0,x:1});keep();end();draw()};p.append(b)});
 c.append(p);s.onclick=end;document.body.append(s,c)};
-/* page curl: the leaf is made of 8 hinged strips, so it bends like paper */
-flip=function(to){if(busy||to<0||to===spread)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){spread=to;return show()}busy=true;
-const f=to>spread,a=spread*2,z=to*2,still=half(f?a:a+1),leaf=el('div','curl'),strips=[];still.style.left=f?0:'600px';leaf.style.left=f?'600px':0;
-let parent=leaf;for(let i=0;i<8;i++){const s=el('div','strip');s.style.left=i?(f?75:-75)+'px':(f?0:525)+'px';s.style.transformOrigin=f?'left':'right';
-[[f?a+1:a,f?i*75:525-i*75,''],[f?z:z+1,f?525-i*75:i*75,' back']].forEach(([page,off,c])=>{const face=el('div','face'+c),h=half(page);h.style.left=-off+'px';face.append(h);s.append(face)});
-parent.append(s);parent=s;strips.push(s)}
-spread=to;show();book.append(still,leaf);let t0;
-const step=t=>{t0??=t;const p=Math.min(1,(t-t0)/1200),e=(1-Math.cos(Math.PI*p))/2,bend=Math.sin(Math.PI*e),dir=f?-1:1;
-strips.forEach((s,i)=>{const own=i?-dir*7*bend:dir*Math.min(180,180*e+24*bend);s.style.transform=`rotateY(${own}deg)`;s.style.setProperty('--s',(bend*(.04+i*.022)).toFixed(3))});
-if(p<1)requestAnimationFrame(step);else{leaf.remove();still.remove();busy=false}};step(performance.now())};
 draw();
 
 /* a few more trinkets, placed once */
@@ -151,3 +141,7 @@ let wires='',bulbs='';for(let s0=-turn/4;s0<len;s0+=turn){const pts=[];for(let s
 for(const k of[.04,.25,.46]){const s=s0+turn*k;if(s<0||s>len)continue;const[x,y]=coil(s);if(y<innerHeight)bulbs+=`<circle cx="${x}" cy="${y}" r="${W*.65}" fill="url(#halo)"/><ellipse cx="${x}" cy="${y}" rx="3.2" ry="4.8" transform="rotate(${k===.25?0:k<.25?-35:35} ${x} ${y})" fill="#ffeaa8"/>`}}
 fairy.innerHTML=`<defs><radialGradient id="halo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".3" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ff9d2e" stop-opacity="0"/></radialGradient></defs>${stroke(wires,'#241008',2)}${bulbs}`}
 addEventListener('resize',frame);document.fonts.ready.then(frame);frame();
+/* show the page only when it is ready; fetch the writing-screen skies ahead of time */
+const img=u=>new Promise(done=>{const i=new Image();i.onload=i.onerror=done;i.src=u});
+const night=document.documentElement.dataset.theme==='night';
+img(night?'../bg/wall_night.webp':'../bg/shelf_library_sunny.webp').then(()=>{document.documentElement.classList.remove('boot');img('../bg/sky_day.webp');img('../bg/sky_night.webp')});
