@@ -56,3 +56,5 @@ html[data-theme] body #editor{background:#e6bccb url(../bg/sky_day.webp) center/
 html[data-theme=night] body #editor{background:#0f2b4d url(../bg/sky_night.webp) center/cover}
 /* page turn: one solid sheet, so there are no seams */
 #book .leaf{height:100%}
+/* folder arrows sit on the wood on wide screens, so they are light in day mode too; phones keep theirs */
+@media (min-width:901px){body>header .nav{color:#fff3df}}
