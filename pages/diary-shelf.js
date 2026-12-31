@@ -20,7 +20,7 @@ draw=function(){if(grid)return base();
 const q=$('q').value.toLowerCase(),f=items.find(i=>i.id===cur()),L=$('list'),scroll=L.scrollTop;$('title').textContent=f?f.name:'My Shelf';
 $('bk').disabled=!at;$('fw').disabled=at>=trail.length-1;$('bk').hidden=$('fw').hidden=trail.length<2;L.textContent='';
 const probe=el('div','shelf');L.append(probe);const W=probe.clientWidth||1000,H=probe.clientHeight||220,left=28,span=W-56;probe.remove();
-const mine=items.filter(i=>i.parent===cur()&&i.name.toLowerCase().includes(q)),deco=q?[]:decor.filter(d=>d.parent===cur());
+const mine=within(q),deco=q?[]:decor.filter(d=>d.parent===cur());
 const box=o=>{if(o.kind){const t=TRINKETS[o.kind];return{o,w:t[1],h:(H-56)*t[2]}}const big=o.size==='big';return{o,w:big?68:52,h:(H-60)*(big?.95:.85)}};
 const free=(row,b)=>{let x=0;for(const p of [...row].sort((a,c)=>a.x-c.x)){if(x+b.w+10<=p.x)break;x=Math.max(x,p.x+p.w+10)}return x+b.w<=span?x:null};
 const section=(list,trinkets)=>{const rows=[[]];const put=(r,b)=>{while(rows.length<=r)rows.push([]);rows[r].push(b)};
@@ -28,7 +28,7 @@ list.filter(o=>o.x!=null).forEach(o=>{const b=box(o);b.x=o.x*span;put(o.r||0,b)}
 trinkets.forEach(([d,r])=>{const b=box(d);b.x=d.x*span;put(r,b)});
 list.filter(o=>o.x==null).forEach(o=>{const b=box(o);let r=0,x;while((x=free(rows[r]||[],b))===null)r++;b.x=x;put(r,b)});return rows};
 /* narrow screens: ignore desktop positions and re-flow so nothing overlaps */
-const compact=innerWidth<=1100,key=o=>o.m??((o.r??90)*10+(o.x??1));
+const compact=innerWidth<=1100||!!q,key=o=>o.m??((o.r??90)*10+(o.x??1));
 const flow=()=>{const max=span,shrink=W<600?.82:1,size=o=>{const b=box(o);if(o.kind)b.w*=shrink,b.h*=shrink;return b};
 const rows=[],wide=r=>r.reduce((a,b)=>a+b.w+8,-8);
 for(const type of['folder','file']){let row=null;for(const o of mine.filter(i=>i.type===type).sort((a,c)=>key(a)-key(c))){const b=size(o);if(!row||wide(row)+b.w+8>max-(W<600?70:150))rows.push(row=[]);row.push(b)}}

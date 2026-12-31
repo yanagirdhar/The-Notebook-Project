@@ -55,16 +55,18 @@ const cur=()=>trail[at],COL=['#e8a9d4','#c3a0dd','#a9c9a4','#e9c24a','#9fb4e0'];
 function go(id){trail=trail.slice(0,at+1);trail.push(id);at++;$('q').value='';draw()}
 function thing(it,c){const b=el('button',c+' '+it.type);b.title=it.name;if(c==='item')b.append(el('i'),el('span','',it.name));else{b.textContent=it.name;b.style.background=COL[items.indexOf(it)%5]}
 b.onclick=()=>it.type==='folder'?go(it.id):openDoc(it);return b}
+/* without a search: this folder. With one: everything inside it, at any depth */
+function within(q){return items.filter(i=>{if(!q)return i.parent===cur();if(!i.name.toLowerCase().includes(q))return false;let p=i.parent;while(p&&p!==cur())p=items.find(x=>x.id===p)?.parent;return p===cur()})}
 function draw(){const q=$('q').value.toLowerCase(),f=items.find(i=>i.id===cur()),L=$('list');$('title').textContent=f?f.name:'My Shelf';
 $('bk').disabled=!at;$('fw').disabled=at>=trail.length-1;$('bk').hidden=$('fw').hidden=trail.length<2;
-const mine=items.filter(i=>i.parent===cur()&&i.name.toLowerCase().includes(q));L.textContent='';L.id='list';
+const mine=within(q);L.textContent='';L.id='list';
 if(grid){const g=el('div');g.id='grid';g.append(...mine.sort((a,b)=>b.type.localeCompare(a.type)).map(i=>thing(i,'item')));L.append(g);return}
 const n=Math.max(1,Math.floor((innerWidth*.9-56)/102)),rows=[];
 for(const t of['folder','file']){const a=mine.filter(i=>i.type===t);for(let i=0;i<a.length;i+=n)rows.push(a.slice(i,i+n))}
 while(rows.length<3)rows.push([]);
 rows.forEach(r=>{const s=el('div','shelf');s.append(...r.map(i=>thing(i,'spine')));L.append(s)})}
-function dialog(){const s=el('div','shield dim'),c=el('div','card pop');c.innerHTML='<h2>Create something new</h2><input type="text" maxlength="40" placeholder="Name" aria-label="Name"><p><label><input type="radio" name="t" value="file" checked> File</label> <label><input type="radio" name="t" value="folder"> Folder</label></p>'+sizePick()+'<button class="b">Create</button> <button class="b">Cancel</button>';
-const [i]=c.getElementsByTagName('input'),[ok,no]=c.getElementsByTagName('button'),end=()=>{s.remove();c.remove()};
+function dialog(){const s=el('div','shield dim'),c=el('div','card pop');c.innerHTML='<h2>Create something new</h2><input type="text" maxlength="40" placeholder="Name" aria-label="Name"><p><label><input type="radio" name="t" value="file" checked> File</label> <label><input type="radio" name="t" value="folder"> Folder</label></p>'+sizePick('small')+'<button class="b">Cancel</button> <button class="b">Create</button>';
+const [i]=c.getElementsByTagName('input'),[no,ok]=c.getElementsByTagName('button'),end=()=>{s.remove();c.remove()};
 ok.onclick=()=>{const name=i.value.trim();if(!name)return i.focus();const size=pickedSize(c);if(!size)return;items.push({id:Date.now().toString(36),type:c.querySelector('[name=t]:checked').value,size,name,parent:cur(),html:''});save();end();draw()};
 no.onclick=s.onclick=end;c.onkeydown=e=>{if(e.key==='Enter'&&e.target===i)ok.click();if(e.key==='Escape')end()};document.body.append(s,c);i.focus()}
 $('add').onclick=dialog;$('mode').onclick=()=>{grid=!grid;draw()};$('q').oninput=draw;addEventListener('resize',()=>{draw();fit()});

@@ -13,10 +13,12 @@ const save=()=>put('dump.items',JSON.stringify(dumps)),count=()=>$('count').text
 let editing=null;const box=$('text');box.value=get('dump.draft')||'';
 box.oninput=()=>{const d=dumps.find(d=>d.id===editing);if(d){d.text=box.value;save()}else put('dump.draft',box.value)};
 
-function show(list){$('dumps').hidden=!list;$('desk').hidden=list;$('back').hidden=!list;$('home').hidden=false;document.body.classList.toggle('list',list);if(list)draw()}
+function show(list){$('dumps').hidden=!list;$('desk').hidden=list;$('back').hidden=!list;$('home').hidden=false;$('find').hidden=!list;$('find').value='';document.body.classList.toggle('list',list);if(list)draw()}
 function draw(){const L=$('dumps');L.textContent='';
 if(!dumps.length)L.innerHTML='<p class="b">No dumps yet. Go back to the table and write one.</p>';
-dumps.forEach(d=>{const s=document.createElement('article');s.className='sheet';
+const q=$('find').value.trim().toLowerCase(),found=dumps.filter(d=>d.text.toLowerCase().includes(q));
+if(dumps.length&&!found.length)L.innerHTML='<p class="b">No dumps match your search.</p>';
+found.forEach(d=>{const s=document.createElement('article');s.className='sheet';
 s.innerHTML='<button class="read"><span></span></button><div class="act"><button title="Move" aria-label="Move">↗</button><button title="Edit" aria-label="Edit">✏️</button><button title="Delete" aria-label="Delete">🗑️</button></div>';
 s.querySelector('span').textContent=d.text;
 s.querySelector('.read').onclick=()=>{$('full').textContent=d.text;$('reader').hidden=false;$('x').focus()};
@@ -30,6 +32,7 @@ ed.onclick=()=>{editing=d.id;box.value=d.text;show(false);box.focus()};
 del.onclick=()=>{const i=dumps.indexOf(d);if(!del.dataset.sure){del.dataset.sure=1;del.textContent='✔';toast('Tap ✔ to delete this dump');setTimeout(()=>{delete del.dataset.sure;del.textContent='🗑️'},2500);return}
 dumps.splice(i,1);if(editing===d.id){editing=null;box.value=''}save();count();draw()};
 L.append(s)})}
+$('find').oninput=draw;
 const shut=()=>document.querySelectorAll('.menu').forEach(m=>m.remove());
 addEventListener('click',shut);
 const close=()=>$('reader').hidden=true;$('x').onclick=close;$('reader').onclick=e=>e.target===$('reader')&&close();
