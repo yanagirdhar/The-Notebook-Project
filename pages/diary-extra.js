@@ -17,17 +17,21 @@ function move(ids,to){items.forEach(i=>{if(ids.includes(i.id)&&!inside(to,i.id))
 function ask(title,value,ok){const s=el('div','shield dim'),c=el('div','card pop');c.innerHTML='<h2></h2><input type="text" maxlength="40"><button class="b">OK</button> <button class="b">Cancel</button>';c.firstChild.textContent=title;
 const i=c.querySelector('input'),[y,n]=c.querySelectorAll('button'),end=()=>{s.remove();c.remove()};if(value===null)i.hidden=true;else i.value=value;
 y.onclick=()=>{if(value!==null&&!i.value.trim())return;end();ok(i.value.trim())};n.onclick=s.onclick=end;i.onkeydown=e=>e.key==='Enter'&&y.click();document.body.append(s,c);(value===null?n:i).focus()}
+function edit(it){const s=el('div','shield dim'),c=el('div','card pop');c.innerHTML=`<h2>Edit ${it.type}</h2><input type="text" maxlength="40" aria-label="Name">${sizePick(it.size||'small')}<button class="b">Save</button> <button class="b">Cancel</button>`;
+const i=c.querySelector('input'),[y,n]=c.querySelectorAll('button'),end=()=>{s.remove();c.remove()};i.value=it.name;
+y.onclick=()=>{const name=i.value.trim();if(!name)return i.focus();it.name=name;it.size=pickedSize(c);save();end();draw()};
+n.onclick=s.onclick=end;c.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')y.click();if(e.key==='Escape')end()};document.body.append(s,c);i.focus()}
 function remove(ids){if(!ids.length)return;ask(`Delete ${ids.length} item(s) and everything inside?`,null,()=>{items=items.filter(i=>!ids.some(d=>inside(i.id,d)));trail=trail.filter(t=>!t||items.some(i=>i.id===t));at=Math.min(at,trail.length-1);save();stop();draw()})}
 function drop(node,to){node.ondragover=e=>{e.preventDefault();node.classList.add('over')};node.ondragleave=()=>node.classList.remove('over');
 node.ondrop=e=>{e.preventDefault();node.classList.remove('over');const id=e.dataTransfer.getData('text');if(id)move(picked.has(id)?[...picked]:[id],to())}}
-function thing(it,c){const w=el('div','w '+it.type),b=el('button',c+' '+it.type),a=el('span','act');w.dataset.id=it.id;b.setAttribute('aria-label',it.name);
+function thing(it,c){const w=el('div','w '+it.type+(it.size==='big'?' big':'')),b=el('button',c+' '+it.type),a=el('span','act');w.dataset.id=it.id;b.setAttribute('aria-label',it.name);
 if(c==='item')b.append(el('i'),el('span','',it.name));else{b.append(el('span','',it.name));b.style.background=['#d5e39c','#efb6a0','#cdb7e8','#f6d57c','#b4cdea'][items.indexOf(it)%5]}
 let timer,held=false,x,y;const cancel=()=>clearTimeout(timer);
 b.onpointerdown=e=>{held=false;x=e.clientX;y=e.clientY;timer=setTimeout(()=>{held=selecting=true;picked.add(it.id);mark()},500)};
 b.onpointerup=b.onpointerleave=b.onpointercancel=cancel;b.onpointermove=e=>Math.hypot(e.clientX-x,e.clientY-y)>8&&cancel();b.oncontextmenu=e=>e.preventDefault();
 b.onclick=()=>{if(held){held=false;return}if(selecting){picked.has(it.id)?picked.delete(it.id):picked.add(it.id);return mark()}it.type==='folder'?go(it.id):openDoc(it)};
 w.draggable=true;w.ondragstart=e=>{cancel();e.dataTransfer.setData('text',it.id)};if(it.type==='folder')drop(w,()=>it.id);
-[['✎','Rename',()=>ask('Rename',it.name,v=>{it.name=v;save();draw()})],['🗑','Delete',()=>remove([it.id])]].forEach(([t,l,f])=>{const q=el('button','',t);q.setAttribute('aria-label',l);q.title=l;q.onclick=f;a.append(q)});
+[['✎','Edit name and size',()=>edit(it)],['🗑','Delete',()=>remove([it.id])]].forEach(([t,l,f])=>{const q=el('button','',t);q.setAttribute('aria-label',l);q.title=l;q.onclick=f;a.append(q)});
 if(picked.has(it.id))w.classList.add('sel');w.append(b,a);return w}
 drop($('bk'),()=>items.find(i=>i.id===cur())?.parent??null);
 addEventListener('keydown',e=>e.key==='Escape'&&stop());

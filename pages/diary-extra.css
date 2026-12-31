@@ -23,3 +23,4 @@
 .turn{background:linear-gradient(90deg,#f6efe6,#fffdf7 14%,#fffdf7 86%,#f6efe6)}
 .leaf{transition:transform 1.15s cubic-bezier(.45,.05,.25,1);will-change:transform}.leaf .turn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003,#0000 40%,#0001);animation:shade 1.15s ease-in-out}
 @keyframes shade{0%,100%{opacity:0}50%{opacity:1}}
+.item i{zoom:.82}.big .item i{zoom:1.15}

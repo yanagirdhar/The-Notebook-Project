@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Shelf</title>
-<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Caveat&family=Playfair+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Gochi+Hand&family=Caveat&family=Playfair+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
 <style>
 html,body{margin:0;height:100%;overflow:hidden}body{background:url(../components/wall.png) center/cover;color:#6b3b2a;font-family:"Comic Neue","Comic Sans MS",cursive}
 [data-theme=night] body{background-image:url(../components_night/wall.png)}[data-theme=night] header,[data-theme=night] header h1{color:#fff3df}
@@ -29,6 +29,7 @@ body #editor{background:url(../components/wall.png) center/cover}[data-theme=nig
 .turn{position:absolute;top:0;height:760px;width:600px;overflow:hidden;background:#fffdf7;z-index:2}.turn .view{left:60px}
 .leaf{position:absolute;top:0;width:600px;height:760px;z-index:3;transform-style:preserve-3d;transition:transform .8s ease-in-out}.leaf .turn{left:0;backface-visibility:hidden;box-shadow:0 0 30px #0003}.leaf .turn+.turn{transform:rotateY(180deg)}
 .pg{position:absolute;top:340px;z-index:5;width:44px;height:80px;border:0;background:#7d2e45;color:#fff;font-size:30px}
+.size{border:0;padding:0;margin:0 0 12px}.size legend{padding:0;margin-bottom:4px;font-weight:700}.size label{margin-right:12px}.size span{display:block;color:#a8243f}
 .card input[type=text]{width:100%;box-sizing:border-box;padding:8px;margin-bottom:10px}.pop{left:50%;top:50%;transform:translate(-50%,-50%)}
 </style><link rel="stylesheet" href="diary-extra.css"><link rel="stylesheet" href="diary-shelf.css"><link rel="stylesheet" href="diary-night.css"></head><body>
 <div id="tip" role="tooltip" hidden></div><header><a class="b" href="../index.html" style="text-decoration:none;color:#6b3b2a">Back to Room</a><button class="o" id="mode" title="Switch view">🗂</button><button class="o" id="add" title="New file or folder">+</button>
@@ -46,6 +47,8 @@ document.documentElement.dataset.theme=get('room.theme')==='night'?'night':'day'
 let items=[];try{items=JSON.parse(get('diary.items'))||[]}catch(e){}
 let warned;const save=()=>{try{localStorage.setItem('diary.items',JSON.stringify(items))}catch(e){if(!warned)alert('Storage is full. Recent changes are not saved; remove a large picture.');warned=1}};
 let trail=[null],at=0,grid=false,doc,spread=0,busy=false;
+const sizePick=sel=>`<fieldset class="size"><legend>Size</legend>${['small','big'].map(v=>`<label><input type="radio" name="z" value="${v}"${v===sel?' checked':''}> ${v[0].toUpperCase()+v.slice(1)}</label> `).join('')}<span role="alert"></span></fieldset>`;
+const pickedSize=c=>{const z=c.querySelector('[name=z]:checked');if(!z)c.querySelector('[role=alert]').textContent='Choose small or big.';return z?.value};
 const cur=()=>trail[at],COL=['#e8a9d4','#c3a0dd','#a9c9a4','#e9c24a','#9fb4e0'];
 function go(id){trail=trail.slice(0,at+1);trail.push(id);at++;$('q').value='';draw()}
 function thing(it,c){const b=el('button',c+' '+it.type);b.title=it.name;if(c==='item')b.append(el('i'),el('span','',it.name));else{b.textContent=it.name;b.style.background=COL[items.indexOf(it)%5]}
@@ -58,9 +61,9 @@ const n=Math.max(1,Math.floor((innerWidth*.9-56)/102)),rows=[];
 for(const t of['folder','file']){const a=mine.filter(i=>i.type===t);for(let i=0;i<a.length;i+=n)rows.push(a.slice(i,i+n))}
 while(rows.length<3)rows.push([]);
 rows.forEach(r=>{const s=el('div','shelf');s.append(...r.map(i=>thing(i,'spine')));L.append(s)})}
-function dialog(){const s=el('div','shield dim'),c=el('div','card pop');c.innerHTML='<h2>Create something new</h2><input type="text" maxlength="40" placeholder="Name" aria-label="Name"><p><label><input type="radio" name="t" value="file" checked> File</label> <label><input type="radio" name="t" value="folder"> Folder</label></p><button class="b">Create</button> <button class="b">Cancel</button>';
+function dialog(){const s=el('div','shield dim'),c=el('div','card pop');c.innerHTML='<h2>Create something new</h2><input type="text" maxlength="40" placeholder="Name" aria-label="Name"><p><label><input type="radio" name="t" value="file" checked> File</label> <label><input type="radio" name="t" value="folder"> Folder</label></p>'+sizePick()+'<button class="b">Create</button> <button class="b">Cancel</button>';
 const [i]=c.getElementsByTagName('input'),[ok,no]=c.getElementsByTagName('button'),end=()=>{s.remove();c.remove()};
-ok.onclick=()=>{const name=i.value.trim();if(!name)return i.focus();items.push({id:Date.now().toString(36),type:c.querySelector(':checked').value,name,parent:cur(),html:''});save();end();draw()};
+ok.onclick=()=>{const name=i.value.trim();if(!name)return i.focus();const size=pickedSize(c);if(!size)return;items.push({id:Date.now().toString(36),type:c.querySelector('[name=t]:checked').value,size,name,parent:cur(),html:''});save();end();draw()};
 no.onclick=s.onclick=end;c.onkeydown=e=>{if(e.key==='Enter'&&e.target===i)ok.click();if(e.key==='Escape')end()};document.body.append(s,c);i.focus()}
 $('add').onclick=dialog;$('mode').onclick=()=>{grid=!grid;draw()};$('q').oninput=draw;addEventListener('resize',()=>{draw();fit()});
 $('bk').onclick=()=>{at--;draw()};$('fw').onclick=()=>{at++;draw()};
@@ -71,7 +74,7 @@ if(img){const m=new Image();m.src=`../components/${img}.png`;m.alt='';b.append(m
 function tour(){if(grid){grid=false;draw()}
 const S=[['#list','Welcome to your shelf','This is your cosy corner for writing and keeping things. Scroll to see more shelves.'],
 ['.w.folder','Folders are binders','Open one to see inside. Drop files or folders onto it to move them in.'],
-['.w.file','Files are books','Click to open. Hover to rename or delete, drag to rearrange, or long-press to select several.'],
+['.w.file','Files are books','Click to open. Hover to edit or delete, drag to rearrange, or long-press to select several.'],
 ['.w.decor','Your trinkets','Drag them anywhere on your shelves. Hover one to remove it.'],
 ['#add','Add something','Create a file or folder, or pick a new trinket.'],
 ['#mode','Folder view','Swap the bookshelf for simple folder and file icons.'],

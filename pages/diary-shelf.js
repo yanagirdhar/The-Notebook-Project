@@ -14,7 +14,6 @@ mug:['Cocoa mug',62,.46,svg('<path d="M28 34q-8-10 0-20M46 34q-8-10 0-20" fill="
 let decor=[];try{decor=JSON.parse(get('diary.decor'))}catch(e){}
 const keep=()=>{save();try{localStorage.setItem('diary.decor',JSON.stringify(decor))}catch(e){}};
 if(!decor){decor=[['globe',0,.62],['lamp',0,.88],['plant',1,.9],['teddy',2,.84],['pens',2,.7]].map(([kind,r,x],i)=>({id:'d'+i,kind,r,x,parent:null}));keep()}
-const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 let grab=0,dragged=null;
 const base=draw;
 draw=function(){if(grid)return base();
@@ -22,7 +21,7 @@ const q=$('q').value.toLowerCase(),f=items.find(i=>i.id===cur()),L=$('list'),scr
 $('bk').disabled=!at;$('fw').disabled=at>=trail.length-1;$('bk').hidden=$('fw').hidden=trail.length<2;L.textContent='';
 const probe=el('div','shelf');L.append(probe);const W=probe.clientWidth||1000,H=probe.clientHeight||220,left=28,span=W-56;probe.remove();
 const mine=items.filter(i=>i.parent===cur()&&i.name.toLowerCase().includes(q)),deco=q?[]:decor.filter(d=>d.parent===cur());
-const box=o=>{if(o.kind){const t=TRINKETS[o.kind];return{o,w:t[1],h:(H-56)*t[2]}}const h=hash(o.id);return{o,w:48+h%19,h:(H-60)*(.82+(h>>5)%17/100)}};
+const box=o=>{if(o.kind){const t=TRINKETS[o.kind];return{o,w:t[1],h:(H-56)*t[2]}}const big=o.size==='big';return{o,w:big?68:52,h:(H-60)*(big?.95:.85)}};
 const free=(row,b)=>{let x=0;for(const p of [...row].sort((a,c)=>a.x-c.x)){if(x+b.w+10<=p.x)break;x=Math.max(x,p.x+p.w+10)}return x+b.w<=span?x:null};
 const section=(list,trinkets)=>{const rows=[[]];const put=(r,b)=>{while(rows.length<=r)rows.push([]);rows[r].push(b)};
 list.filter(o=>o.x!=null).forEach(o=>{const b=box(o);b.x=o.x*span;put(o.r||0,b)});
@@ -130,3 +129,25 @@ $('prev').addEventListener('click',()=>stage.scrollLeft=stage.scrollWidth);$('ne
 const openPan=openDoc;openDoc=it=>{openPan(it);stage.scrollLeft=0};
 /* first visit: show around */
 if(!get('diary.tourSeen'))tour();
+/* arched wooden bookcase behind the shelves, with fairy lights (night only) following its outline */
+const NS='http://www.w3.org/2000/svg',make2=id=>{const e=document.createElementNS(NS,'svg');e.id=id;e.setAttribute('aria-hidden','true');document.body.append(e);return e},board=make2('case'),fairy=make2('fairy');
+function frame(){const r=$('list').getBoundingClientRect(),L=Math.max(12,innerWidth*.05-24),R=innerWidth-L,T=Math.max(22,r.top-66),S=r.top+62,B=innerHeight+20;
+const arch=(l,r2,t)=>`M${l} ${B}V${S}A${(r2-l)/2} ${S-t} 0 0 1 ${r2} ${S}V${B}`,d=arch(L,R,T);
+const W=Math.min(34,L*.75),A=Math.min(7,L*.15);
+board.innerHTML='<path/>';const base=board.firstChild;base.setAttribute('d',d);const len=base.getTotalLength();
+/* a point s along the arch, pushed off it sideways (positive = outwards) */
+const at=(s,off)=>{const p=base.getPointAtLength(s),a=base.getPointAtLength(Math.max(0,s-2)),b=base.getPointAtLength(Math.min(len,s+2)),dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1;return[p.x+dy/n*off,p.y-dx/n*off]};
+const wave=s=>A*Math.sin(s/250*2*Math.PI),line=(pts)=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+const edge=off=>{const pts=[];for(let s=0;s<=len;s+=6)pts.push(at(s,wave(s)+off));return line(pts)};
+const curve=edge(0),stroke=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+/* ivy tucked over the two shoulders */
+let ivy='';const leaf=(x,y,r,k,c)=>ivy+=`<path transform="translate(${x} ${y}) rotate(${r}) scale(${k})" d="M0 0C7-11 20-9 25 0C18 9 7 10 0 0Z" fill="${c}" stroke="#2f4a26" stroke-width="1.5"/>`;
+for(const s0 of[(B-S)+40,len-(B-S)-40])for(let i=-7;i<=7;i++){const s=s0+i*17,[x,y]=at(s,wave(s)+(i%2?9:-7));leaf(x,y,i*47+(s0>len/2?180:0),(1-Math.abs(i)/14)*Math.min(1,W/30),['#6f9455','#86a862','#557a43'][(i+9)%3])}
+board.innerHTML=`<defs><pattern id="wood" width="76" height="420" patternUnits="userSpaceOnUse"><rect width="76" height="420" fill="#8f5230"/><rect width="38" height="420" fill="#98592f"/><path d="M12 0q8 105 0 210t0 210M27 0q-6 130 2 240t-2 180M55 0q9 90 0 200t0 220M66 0v420" fill="none" stroke="#6a371c" stroke-width="1.4" opacity=".55"/><ellipse cx="20" cy="96" rx="5" ry="12" fill="#6a371c" opacity=".6"/><ellipse cx="57" cy="300" rx="4" ry="9" fill="#6a371c" opacity=".6"/><path d="M1 0v420M38 0v420" stroke="#4a2412" stroke-width="2.5"/></pattern><radialGradient id="shade" cx=".5" cy=".45" r=".7"><stop offset=".5" stop-color="#2a1006" stop-opacity="0"/><stop offset="1" stop-color="#2a1006" stop-opacity=".6"/></radialGradient></defs>
+<path d="${curve}" fill="url(#wood)"/><path d="${curve}" fill="url(#shade)"/>${stroke(curve,'#2e1508',W+7)}${stroke(curve,'#8a4a24',W)}${stroke(edge(W*.08),'#a9602f',W*.55)}${stroke(edge(W*.22),'#cf8a4c',W*.16)}${stroke(edge(-W*.14),'#6b3417',2.5,'opacity=".8"')}${stroke(edge(W*.02),'#7a3d1b',1.5,'stroke-dasharray="90 22 40 16"')}${ivy}`;
+/* the string coils round the frame: only the half passing in front of the wood is drawn */
+const R2=W*.5+6,turn=118,coil=s=>at(s,wave(s)+R2*Math.sin(s/turn*2*Math.PI));
+let wires='',bulbs='';for(let s0=-turn/4;s0<len;s0+=turn){const pts=[];for(let s=s0;s<=s0+turn/2+4;s+=4)if(s>=0&&s<=len)pts.push(coil(s));if(pts.length>1)wires+=line(pts);
+for(const k of[.04,.25,.46]){const s=s0+turn*k;if(s<0||s>len)continue;const[x,y]=coil(s);if(y<innerHeight)bulbs+=`<circle cx="${x}" cy="${y}" r="${W*.65}" fill="url(#halo)"/><ellipse cx="${x}" cy="${y}" rx="3.2" ry="4.8" transform="rotate(${k===.25?0:k<.25?-35:35} ${x} ${y})" fill="#ffeaa8"/>`}}
+fairy.innerHTML=`<defs><radialGradient id="halo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".3" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ff9d2e" stop-opacity="0"/></radialGradient></defs>${stroke(wires,'#241008',2)}${bulbs}`}
+addEventListener('resize',frame);document.fonts.ready.then(frame);frame();
