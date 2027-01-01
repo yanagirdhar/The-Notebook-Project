@@ -73,3 +73,9 @@ body.list #pencil{display:none}
 /* search, same look as the diary shelf */
 #find{position:fixed;right:48px;top:40px;z-index:5;width:min(300px,60vw);box-sizing:border-box;border:0;border-radius:30px;padding:10px 16px;background:#fff;color:#6b3b2a;font:inherit;box-shadow:3px 4px 0 #0002}
 @media(max-width:700px){#find{right:34px;top:78px}#dumps{top:126px}}
+
+/* thin white rim on the opened note; drop-shadow follows the torn outline */
+[data-theme=night] .rim{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
+/* night: same lighter shading as the Lists page */
+[data-theme=night] #rug{filter:brightness(.58) sepia(.15)}[data-theme=night] body.list #rug{filter:brightness(.58) sepia(.15) blur(4px)}
+[data-theme=night] .slab{filter:brightness(.66)}
