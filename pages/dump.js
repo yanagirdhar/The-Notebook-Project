@@ -73,9 +73,9 @@ $('bin').onclick=()=>{if(!busy)show(true)};
 const paint=()=>{const n=root.dataset.theme==='night',s=$('sky');s.textContent=n?'☀️':'🌙';s.title=n?'Switch to day':'Switch to night';s.setAttribute('aria-label',s.title)};
 $('sky').onclick=()=>{root.dataset.theme=root.dataset.theme==='night'?'day':'night';put('room.theme',root.dataset.theme);paint()};
 $('tab').onclick=()=>{const t=$('tools');t.hidden=!t.hidden;$('tab').textContent=t.hidden?'<':'>'};
-[['profile','Profile','icon_profile'],['resources','Resource Library','icon_book'],['reset','Reset Corner','icon_mood'],['ai','AI Assistant','icon_tools'],['','How Brain Dump works']].forEach(([id,name,img])=>{const b=document.createElement('button');b.className='o';b.title=name;b.setAttribute('aria-label',name);
+[['profile','Profile','icon_profile'],['resources','Resource Library','icon_book'],['reset','Reset Corner','icon_mood'],['ai','AI Assistant','icon_tools'],['','Brain Dump Tour']].forEach(([id,name,img])=>{const b=document.createElement('button');b.className='o';b.title=name;b.setAttribute('aria-label',name);
 b.innerHTML=img?`<img src="../components/${img}.png" alt="">`:'<i>i</i>';
-b.onclick=()=>{if(id)return location.href=id+'.html';$('full').textContent='Write on the paper.\n\nDrag the paper (by its top or edges) into the bin.\n\nTap the bin to see your dumps. Hover one to move, edit or delete it.';$('reader').hidden=false};$('tools').append(b)});
+b.onclick=()=>{if(id)return location.href=id+'.html';pageTour()};$('tools').append(b)});
 paint();count();
 
 /* the pencil follows the text cursor, then rests beside the board */
