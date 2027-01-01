@@ -79,3 +79,6 @@ body.list #pencil{display:none}
 /* night: same lighter shading as the Lists page */
 [data-theme=night] #rug{filter:brightness(.58) sepia(.15)}[data-theme=night] body.list #rug{filter:brightness(.58) sepia(.15) blur(4px)}
 [data-theme=night] .slab{filter:brightness(.66)}
+/* blue, purple and grey carpet: swap the brown tints for cool ones */
+[data-theme=day] #rug::after{background:#b7b2e024}
+[data-theme=night] #rug{filter:brightness(.6)}[data-theme=night] body.list #rug{filter:brightness(.6) blur(4px)}

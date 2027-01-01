@@ -32,7 +32,7 @@ else if(it.t.trim()){it.closed=false;a.splice(j,0,{t:'',d:it.d+1});draft();focus
 else if(i&&it.d<=a[i-1].d){it.d++;a[i-1].closed=false;draft();focus(i)}}
 else if(e.key==='Backspace'&&!it.t&&a.length>1){e.preventDefault();a.splice(i,1);a.forEach((x,k)=>x.d=Math.min(x.d,k?a[k-1].d+1:0));draft();focus(Math.max(0,i-1))}
 else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const all=[...$('rows').querySelectorAll('input[type=text]')];all[all.indexOf(e.target)+(e.key==='ArrowUp'?-1:1)]?.focus()}}
-function page(){$('title').value=cur.title;opts($('tag'),cat(cur.cat).id);$('tag').style.background=cat(cur.cat).color;draw();draft()}
+function page(){$('title').value=cur.title;$('title').placeholder='Untitled '+NAMES[cur.type].toLowerCase();opts($('tag'),cat(cur.cat).id);$('tag').style.background=cat(cur.cat).color;draw();draft()}
 $('title').oninput=()=>{cur.title=$('title').value;draft()};$('title').onfocus=$('rname').onfocus=e=>e.target.select();
 $('tag').onchange=()=>{cur.cat=$('tag').value;page()};
 
@@ -56,6 +56,9 @@ const g=$('paper').cloneNode(true);g.querySelectorAll('input[type=text]').forEac
 Object.assign(g.style,{position:'absolute',inset:0,zIndex:5});$('book').append(g);
 cur=blank(cur.type,NAMES[cur.type],cur.cat);page();
 g.animate([{transform:'rotateX(0)',opacity:1},{transform:'rotateX(110deg)',opacity:1,offset:.7},{transform:'rotateX(175deg)',opacity:0}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?1:900,easing:'ease-in'}).onfinish=()=>g.remove();rest();toast('Saved to My Lists')};
+
+/* the table opens on a blank page; anything written is saved to My Lists first */
+function fresh(){keepList();cur=blank('todo','');page()}
 
 /* popups and the + menu */
 function fancy(s){const show=()=>{shut();const m=el('div');m.id='menu';m.onclick=e=>e.stopPropagation();
@@ -100,7 +103,7 @@ navigator.clipboard?navigator.clipboard.writeText(text).then(()=>toast('List cop
 function open(l){const changed=()=>{put('lists.items',lists);if(cur.id===l.id){cur=structuredClone(l);page()}};render($('full'),l,false,changed);reader(l.title,cat(l.cat));$('rname').oninput=()=>{l.title=$('rname').value;changed()}}
 const close=()=>{$('reader').hidden=true;if(!$('dumps').hidden)cards()};$('x').onclick=close;$('reader').onclick=e=>{if(e.target===$('reader'))close()};
 addEventListener('keydown',e=>{if(e.key==='Escape'){shut();$('pop').hidden=true;if(!$('reader').hidden)close()}});
-$('folder').onclick=()=>show(true);$('back').onclick=()=>show(false);$('catbtn').onclick=manage;$('find').oninput=cards;$('sort').onchange=()=>{filter=$('sort').value;cards()};
+$('folder').onclick=()=>show(true);$('back').onclick=()=>{fresh();show(false)};$('catbtn').onclick=manage;$('find').oninput=cards;$('sort').onchange=()=>{filter=$('sort').value;cards()};
 
 /* craft decor (drag to move, double-click to remove) */
 const svg=b=>`<svg viewBox="0 0 100 100">${b}</svg>`,P=(d,f)=>`<path d="${d}" fill="${f}"/>`,C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
@@ -146,4 +149,4 @@ const paint=()=>{const n=root.dataset.theme==='night';$('sky').textContent=n?'â˜
 $('sky').onclick=()=>{root.dataset.theme=root.dataset.theme==='night'?'day':'night';try{localStorage.setItem('room.theme',root.dataset.theme)}catch(e){}paint()};
 $('tab').onclick=()=>{const t=$('tools');t.hidden=!t.hidden;$('tab').textContent=t.hidden?'<':'>'};
 [['profile','Profile','icon_profile'],['resources','Resource Library','icon_book'],['reset','Reset Corner','icon_mood'],['ai','AI Assistant','icon_tools'],['','How Lists works']].forEach(([id,name,img])=>{const b=btn('',()=>{if(id)return location.href=id+'.html';reader(name);$('full').textContent='Type on the notebook. Enter adds an item, Tab adds a sub-item, Shift+Tab moves it back. â–¾ collapses. Save turns the page.'},'o');b.title=name;b.setAttribute('aria-label',name);b.innerHTML=img?`<img src="../components/${img}.png" alt="">`:'<i>i</i>';$('tools').append(b)});
-fancy($('tag'));fancy($('sort'));paint();decor();page();rest();addEventListener('load',rest);
+fancy($('tag'));fancy($('sort'));paint();decor();fresh();rest();addEventListener('load',rest);
