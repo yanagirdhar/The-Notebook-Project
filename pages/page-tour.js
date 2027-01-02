@@ -1,7 +1,12 @@
 /* room tour for Brain Dump and Lists: same spotlight and card as the shelf tour, across both views */
-(()=>{const isList=!!document.getElementById('book'),KEY=isList?'lists.tourSeen':'dump.tourSeen';
+(()=>{const isWell=!!document.getElementById('stage'),isList=!!document.getElementById('book'),KEY=isWell?'wellness.tourSeen':isList?'lists.tourSeen':'dump.tourSeen';
 const T=(list,sel,title,text)=>({list,sel,title,text});
-const STEPS=isList?[
+const STEPS=isWell?[
+T(false,'.zone[data-name="Relax zone"]','Relax zone','The cat on the yoga mat. Click it for the calm side of Wellness.'),
+T(false,'.zone[data-name="Fun zone"]','Fun zone','The dancing cat. Click it when you want something playful.'),
+T(false,'#lamp','Day and night','Click the lamp to switch. At night the candles light up.'),
+T(false,'#tools','Your tools','Profile, resources, reset corner, AI assistant and this tour.')
+]:isList?[
 T(false,'#book','Welcome to your lists','This is your spiral notebook. It opens on a blank page every time.'),
 T(false,'#title','Name your list','Click the title to type a name.'),
 T(false,'#tag','Category sticky note','Pick where this list belongs. General is the default.'),
@@ -35,13 +40,13 @@ const css=document.createElement('style');css.textContent=`.tshield{position:fix
 .tcard h2{margin:0 0 6px;font-size:22px}.tcard p{margin:0 0 12px}.tcard div{display:flex;gap:8px}.tcard button{padding:6px 14px}.touring .act{opacity:1!important}`;document.head.append(css);
 let k=0,els=[];const $=id=>document.getElementById(id);
 const tools=open=>{$('tools').hidden=!open;$('tab').textContent=open?'>':'<'};
-function end(){els.forEach(e=>e.remove());els=[];document.querySelector('.touring')?.classList.remove('touring');tools(false);if(!$('dumps').hidden)show(false);try{localStorage.setItem(KEY,'1')}catch(e){}}
+function end(){els.forEach(e=>e.remove());els=[];document.querySelector('.touring')?.classList.remove('touring');tools(false);if($('dumps')&&!$('dumps').hidden)show(false);try{localStorage.setItem(KEY,'1')}catch(e){}}
 function place(){const [,spot,card]=els;if(!card)return;const s=STEPS[k],t=document.querySelector(s.sel)||$('dumps'),r=t.getBoundingClientRect(),P=6,W=innerWidth,H=innerHeight;
 Object.assign(spot.style,{left:r.left-P+'px',top:r.top-P+'px',width:r.width+P*2+'px',height:r.height+P*2+'px'});
 const w=card.offsetWidth,h=card.offsetHeight,cx=v=>Math.max(8,Math.min(v,W-w-8)),cy=v=>Math.max(8,Math.min(v,H-h-8));
 const p=[[r.right+18,cy(r.top)],[r.left-w-18,cy(r.top)],[cx(r.left),r.bottom+18],[cx(r.left),r.top-h-18]].find(([x,y])=>x>=8&&y>=8&&x+w<=W-8&&y+h<=H-8)||[cx(W-w),cy(H-h)];
 card.style.left=p[0]+'px';card.style.top=p[1]+'px'}
-function step(){const s=STEPS[k],card=els[2];if(s.list===$('dumps').hidden)show(s.list);tools(s.sel==='#tools');
+function step(){const s=STEPS[k],card=els[2];if($('dumps')&&s.list===$('dumps').hidden)show(s.list);if(isWell)document.querySelector(s.sel).scrollIntoView({block:'nearest',inline:'center'});tools(s.sel==='#tools');
 document.querySelector('.touring')?.classList.remove('touring');if(s.sel.endsWith('.act'))document.querySelector(s.sel)?.parentElement.classList.add('touring');
 card.innerHTML=`<h2>${s.title}</h2><p>${s.text}</p><div>${k?'<button class="b" data-a="-1">Back</button>':''}<button class="b" data-a="1">${k<STEPS.length-1?'Next':'Done'}</button><button class="b" data-a="0">Skip</button></div>`;
 place();setTimeout(place,300);card.querySelector('[data-a="1"]').focus()}

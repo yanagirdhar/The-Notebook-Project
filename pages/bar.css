@@ -1,0 +1,16 @@
+/* one look for the top-left bar and the right toolbar on every page; values come from Lists */
+html body header{position:fixed;left:44px;top:34px;display:flex;flex-wrap:nowrap;gap:12px;align-items:center;min-height:56px;margin:0;padding:0;z-index:5}
+html body header .b,html body #toprow>#close{font:700 16px "Comic Neue","Comic Sans MS",cursive;line-height:normal;height:36px;display:inline-flex;align-items:center;padding:0 18px;border:2px solid #6b3b2a;border-radius:30px;background:#ffd0d6;color:#6b3b2a;text-decoration:none;white-space:nowrap;cursor:pointer}
+html body header .b[hidden]{display:none}
+html body header .o,html body #toprow>.o,html body #tools .o{font:400 22px "Comic Neue","Comic Sans MS",cursive;width:56px;height:56px;padding:0;margin:0;flex:none;border:4px solid #f2c9cc;border-radius:50%;background:#fffbea;color:#6b3b2a;display:grid;place-items:center;box-shadow:0 2px 5px #0002;cursor:pointer}
+html body #side{position:fixed;right:0;top:50px;z-index:35;display:flex;align-items:flex-start}
+html body #tab{font:400 16px "Comic Neue","Comic Sans MS",cursive;width:23px;height:70px;padding:0;border:0;border-radius:10px 0 0 10px;background:#d05d80;color:#fff;cursor:pointer}
+html body #tools{background:#d05d80;padding:10px;display:flex;flex-direction:column;gap:10px}html body #tools[hidden]{display:none}
+html body #tools img{width:34px;max-height:none}html body #tools i{font:italic 700 26px Georgia,serif}
+/* My Shelf and Timers: the header also holds a title, so it stays in the page flow */
+html body.flow header{position:static;flex-wrap:wrap;align-items:flex-start;padding:34px 80px 0 44px}html body.flow header .b{margin-top:10px}html body.flow header #q{margin-top:6px}
+html body.flow #toprow{padding:34px 46px 8px 44px;min-height:98px}
+@media(max-width:700px){html body header{left:14px;top:14px}html body.flow header,html body.flow #toprow{padding-left:14px;padding-top:14px}}
+@media(max-width:900px){body:has(#editor:not([hidden])) #side{top:auto!important;bottom:14px}}
+html body header #add{font-size:22px!important}
+html body #tools .o[aria-label="Shelf Tour"]{font:italic 700 26px Georgia,serif}

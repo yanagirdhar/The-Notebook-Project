@@ -15,3 +15,4 @@ const s=document.getElementById('scroller');s.scrollLeft=(s.scrollWidth-s.client
 tab.onclick=()=>{tools.hidden=!tools.hidden;tab.textContent=tools.hidden?'<':'>';tab.setAttribute('aria-expanded',!tools.hidden)};
 [['profile','Profile','icon_profile'],['resources','Resource Library','icon_book'],['reset','Reset Corner','icon_mood'],['ai','AI Assistant','icon_tools']].forEach(([id,name,img])=>{
 const b=document.createElement('button'),m=new Image();b.type='button';b.className='o';b.title=name;b.setAttribute('aria-label',name);m.src=`../components/${img}.png`;m.alt='';b.append(m);b.onclick=()=>location.href=id+'.html';tools.append(b)})})();
+(()=>{const b=document.createElement('button');b.type='button';b.className='o';b.title='Wellness Tour';b.setAttribute('aria-label',b.title);b.innerHTML='<i>i</i>';b.onclick=()=>pageTour();document.getElementById('tools').append(b)})();
