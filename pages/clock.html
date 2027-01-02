@@ -1,5 +1,35 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timers & Focus</title><link rel="stylesheet" href="../styles.css"></head>
-<body class="page"><main><div class="art clock"><img src="../components/clock_face.png" alt=""><img id="hour" src="../components/clock_hand_hour.png" alt=""><img id="minute" src="../components/clock_hand_minute.png" alt=""></div><h1>Timers & Focus</h1><p>Manage your focus sessions, timers and digital distractions.</p><a class="btn" href="../index.html">Back to Room</a></main><script>function tick(){const d=new Date(),m=d.getMinutes()+d.getSeconds()/60;
-document.getElementById('hour').style.rotate=(d.getHours()%12*30+m/2)+'deg';document.getElementById('minute').style.rotate=m*6+'deg'}
-tick();setInterval(tick,1000)</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bulletin Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Gochi+Hand&family=Caveat:wght@600&family=Playfair+Display&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;background:url(../components/wall.png) center/cover fixed;color:#6b3b2a;font-family:"Comic Neue",cursive}
+[data-theme=night] body{background-image:url(../components_night/wall.png)}[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:#6b3b2a}button{cursor:pointer}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 70px 0 20px}h1{flex:1;text-align:center;margin:0}[data-theme=night] h1{color:#fff3df}
+.b,.o{background:#ffd0d6;border:2px solid #6b3b2a;border-radius:30px;padding:8px 16px;font-weight:700}.o{width:52px;height:52px;padding:0;background:#fffbea;border:4px solid #f2c9cc;border-radius:50%;font-size:22px;display:grid;place-items:center}
+.wrap{position:relative;width:min(1200px,88vw,150vh);margin:26px auto}
+.cv{position:relative;container-type:inline-size;aspect-ratio:16/9;background:#c49a68 radial-gradient(#8a5a3055 1px,#0000 2px) 0 0/9px 9px;border:14px solid #e8c99c;border-radius:10px;box-shadow:0 8px 20px #0004;overflow:hidden}
+[data-theme=night] .cv{filter:brightness(.85)}
+.lights{position:absolute;inset:-9px;pointer-events:none;display:none;width:calc(100% + 18px);height:calc(100% + 18px);overflow:visible}[data-theme=night] .lights{display:block}
+.lights rect{fill:none;stroke:#ffd98a;stroke-width:9;stroke-linecap:round;stroke-dasharray:0 46;filter:drop-shadow(0 0 5px #ffb347) drop-shadow(0 0 10px #ff9d2e)}
+.it{position:absolute;touch-action:none;cursor:grab;filter:drop-shadow(0 .4cqw .4cqw #0004)}
+.it>.x{position:absolute;right:-8px;top:-10px;border:0;border-radius:50%;width:22px;height:22px;background:#d05d80;color:#fff;opacity:0}.it:hover>.x,.x:focus{opacity:1}
+.it>.pin{position:absolute;top:-.6cqw;left:calc(50% - .6cqw);width:1.2cqw;height:1.2cqw;border-radius:50%;background:#d05d80}
+.note{width:18cqw;padding:1.8cqw 1.2cqw;text-align:center;font-size:1.8cqw;white-space:pre-wrap;box-sizing:border-box;overflow-wrap:anywhere}
+.lined{background-image:repeating-linear-gradient(#0000 0 1.9cqw,#5b8fb955 1.9cqw 2cqw)}.grid{background-image:linear-gradient(#0001 1px,#0000 1px),linear-gradient(90deg,#0001 1px,#0000 1px);background-size:1.5cqw 1.5cqw}
+.torn{clip-path:polygon(0 4%,12% 0,30% 5%,52% 1%,74% 6%,100% 2%,98% 96%,80% 100%,61% 95%,40% 99%,18% 94%,2% 100%)}.plain{}
+.mini{width:32cqw}.mini .cv{border-width:.5cqw}.mini .x,.mini .cv .lights{display:none}.mini .it{pointer-events:none}
+.bingo{container-type:inline-size;width:100%;padding:3cqw;box-sizing:border-box;text-align:center;border:1cqw dashed #fff;border-radius:3cqw}
+.bingo h2{font:7cqw "Gochi Hand",cursive;margin:0}.bingo p{margin:0 0 2cqw;font-size:3cqw}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:1cqw}.cells button{aspect-ratio:1;border:0;border-radius:2cqw;background:#fffbea;font-size:2.6cqw;font-weight:700;padding:.5cqw;overflow:hidden;position:relative}
+.cells i{display:block;font-style:normal;font-size:6cqw}.cells .done::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:15cqw;color:#d0305fcc}
+#menu{position:absolute;z-index:30;background:#fffbea;border:2px solid #6b3b2a;border-radius:16px;padding:8px;display:grid;gap:4px}#menu button{border:0;background:none;text-align:left;padding:6px 12px}#menu button:hover{background:#ffd0d6;border-radius:10px}
+dialog{border:3px solid #6b3b2a;border-radius:20px;background:#fffbea;color:inherit;width:min(420px,85vw)}dialog label{display:grid;margin:8px 0}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;width:88vw;margin:24px auto}#list h3{margin:8px 0;background:#fffbea;border-radius:20px;text-align:center}.card{cursor:pointer;container-type:inline-size}.card .mini{width:100%}
+#side{position:fixed;right:0;top:80px;z-index:20;display:flex;align-items:flex-start}#tab{background:#d05d80;color:#fff;border:0;border-radius:18px 0 0 18px;width:40px;height:120px;font-size:28px}#tools{background:#d05d80;padding:10px;display:grid;gap:10px}#tools img{width:32px}
+.clk{position:absolute;right:-40px;bottom:-34px;width:min(130px,12vw);pointer-events:none}
+</style></head><body>
+<header><button class="b" id="back">Back to Room</button><button class="o" id="folder" aria-label="My boards">📂</button><button class="o" id="add" aria-label="Add">+</button><button class="o" id="mode" aria-label="Day or night">🌙</button><h1 id="title"></h1></header>
+<div id="menu" hidden></div><main id="main"></main>
+<aside id="side"><button id="tab" aria-label="Tools">&lt;</button><div id="tools" hidden></div></aside>
+<dialog id="dlg"></dialog><input type="file" id="file" accept="image/*" hidden>
+<script src="board.js"></script></body></html>
