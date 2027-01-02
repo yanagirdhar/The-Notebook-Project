@@ -4,8 +4,8 @@
 body{margin:0;min-height:100vh;background:url(../components/wall.png) center/cover fixed;color:#6b3b2a;font-family:"Comic Neue",cursive}
 [data-theme=night] body{background-image:url(../components_night/wall.png)}[hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:#6b3b2a}button{cursor:pointer}
-header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 70px 0 20px}h1{flex:1;text-align:center;margin:0}[data-theme=night] h1{color:#fff3df}
-.b,.o{background:#ffd0d6;border:2px solid #6b3b2a;border-radius:30px;padding:8px 16px;font-weight:700}.o{width:52px;height:52px;padding:0;background:#fffbea;border:4px solid #f2c9cc;border-radius:50%;font-size:22px;display:grid;place-items:center}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:34px 80px 0 44px}header .b{padding:7px 18px}@media(max-width:700px){header{padding:14px 40px 0 14px}}h1{flex:1;text-align:center;margin:0}[data-theme=night] h1{color:#fff3df}
+.b,.o{background:#ffd0d6;border:2px solid #6b3b2a;border-radius:30px;padding:8px 16px;font-weight:700}.o{width:56px;height:56px;padding:0;background:#fffbea;border:4px solid #f2c9cc;border-radius:50%;font-size:22px;display:grid;place-items:center}
 .wrap{position:relative;width:min(1200px,88vw,150vh);margin:26px auto}
 .cv{position:relative;container-type:inline-size;aspect-ratio:16/9;background:#c49a68 radial-gradient(#8a5a3055 1px,#0000 2px) 0 0/9px 9px;border:14px solid #e8c99c;border-radius:10px;box-shadow:0 8px 20px #0004;overflow:hidden}
 [data-theme=night] .cv{filter:brightness(.85)}
@@ -25,7 +25,7 @@ header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 70px
 #menu{position:absolute;z-index:30;background:#fffbea;border:2px solid #6b3b2a;border-radius:16px;padding:8px;display:grid;gap:4px}#menu button{border:0;background:none;text-align:left;padding:6px 12px}#menu button:hover{background:#ffd0d6;border-radius:10px}
 dialog{border:3px solid #6b3b2a;border-radius:20px;background:#fffbea;color:inherit;width:min(420px,85vw)}dialog label{display:grid;margin:8px 0}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;width:88vw;margin:24px auto}#list h3{margin:8px 0;background:#fffbea;border-radius:20px;text-align:center}.card{cursor:pointer;container-type:inline-size}.card .mini{width:100%}
-#side{position:fixed;right:0;top:80px;z-index:20;display:flex;align-items:flex-start}#tab{background:#d05d80;color:#fff;border:0;border-radius:18px 0 0 18px;width:40px;height:120px;font-size:28px}#tools{background:#d05d80;padding:10px;display:grid;gap:10px}#tools img{width:32px}
+#side{position:fixed;right:0;top:50px;z-index:20;display:flex;align-items:flex-start}#tab{background:#d05d80;color:#fff;border:0;border-radius:10px 0 0 10px;width:23px;height:70px;font-size:16px;padding:0}#tools{background:#d05d80;padding:10px;display:grid;gap:10px}#tools img{width:34px}
 .clk{position:absolute;right:-40px;bottom:-34px;width:min(130px,12vw);pointer-events:none}
 </style></head><body>
 <header><button class="b" id="back">Back to Room</button><button class="o" id="folder" aria-label="My boards">📂</button><button class="o" id="add" aria-label="Add">+</button><button class="o" id="mode" aria-label="Day or night">🌙</button><h1 id="title"></h1></header>

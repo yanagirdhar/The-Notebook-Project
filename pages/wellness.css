@@ -1,0 +1,25 @@
+#stage{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.night{display:none}[data-theme=night] .night{display:inline}[data-theme=night] .day{display:none}
+[data-theme=night] #stage{filter:saturate(.95) brightness(.93)}
+.zone{cursor:pointer;outline:none;transition:filter .2s}.zone:hover,.zone:focus-visible{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px var(--rose))}
+.breathe,.groove,.nod,.armL,.armR,.flame,.smoke,.note{transform-box:fill-box}
+.breathe{transform-origin:bottom;animation:breathe 5s ease-in-out infinite}
+.groove{transform-origin:bottom;animation:groove .9s ease-in-out infinite alternate}
+.nod{transform-origin:50% 80%;animation:nod .45s ease-in-out infinite alternate}
+.armL{transform-origin:right bottom;animation:nod .45s ease-in-out infinite alternate}.armR{transform-origin:left;animation:nod .45s -.45s ease-in-out infinite alternate}
+.flame{transform-origin:bottom;animation:flick .7s ease-in-out infinite alternate}
+.smoke{opacity:0;animation:smoke 5s ease-out infinite}.note{animation:note 3s linear infinite}
+@keyframes breathe{50%{transform:scale(1.025,1.045)}}@keyframes groove{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes nod{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}@keyframes flick{to{transform:scale(.88,1.1)}}
+@keyframes smoke{0%{opacity:0;transform:translateY(30px) scale(.6)}30%{opacity:.75}100%{opacity:0;transform:translateY(-70px) scale(1.25)}}
+@keyframes note{0%{opacity:0;transform:translateY(30px)}30%{opacity:1}100%{opacity:0;transform:translateY(-90px)}}
+#lamp{position:absolute;z-index:3;border:0;background:none;padding:0;cursor:pointer;left:83.3%;top:45%;width:14%}#lamp img{width:100%}
+header{position:fixed;left:44px;top:34px;height:56px;display:flex;align-items:center;z-index:5}
+.b{background:#ffd0d6;border:2px solid #6b3b2a;border-radius:30px;padding:7px 18px;font:700 16px "Comic Neue","Comic Sans MS",cursive;text-decoration:none;color:#6b3b2a}
+@media(max-width:700px){header{left:14px;top:14px}}
+#side{position:fixed;right:0;top:50px;z-index:35;display:flex;align-items:flex-start}
+#tab{background:#d05d80;color:#fff;border:0;border-radius:10px 0 0 10px;width:23px;height:70px;font-size:16px;padding:0;cursor:pointer}
+#tools{background:#d05d80;padding:10px;display:flex;flex-direction:column;gap:10px}#tools[hidden]{display:none}#tools img{width:34px}
+.o{width:56px;height:56px;padding:0;border-radius:50%;border:4px solid #f2c9cc;background:#fffbea;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 5px #0002}
+@media(prefers-reduced-motion:reduce){#stage *{animation:none!important}}
+/* styles.css paths are relative to the site root, so they keep working from pages/ */
